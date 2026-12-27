@@ -28,6 +28,9 @@ LRESULT CALLBACK window_proc(HWND window_handle, UINT message, WPARAM wparam, LP
 
 void maincrt()
 {
+    // 0
+	constexpr int width{1920};
+	constexpr int height{1080};
 
     // 1. Register a Win32 window class so Windows knows how to handle the window.
     HINSTANCE module_handle = GetModuleHandleW(nullptr);
@@ -39,7 +42,7 @@ void maincrt()
 
     // 2. Create a visible 1920x1080 window for Vulkan to draw into.
     constexpr DWORD window_style = WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX | WS_VISIBLE;
-    RECT window_rect{ 0, 0, 1920, 1080 };
+    RECT window_rect{ 0, 0, static_cast<LONG>(width), static_cast<LONG>(height) };
     AdjustWindowRect(&window_rect, window_style, FALSE);
     HWND window_handle = CreateWindowExW(0, window_class.lpszClassName, L"TinyVulkan", window_style,
         CW_USEDEFAULT, CW_USEDEFAULT, window_rect.right - window_rect.left,
@@ -102,7 +105,7 @@ void maincrt()
     // 5. Choose the render size and create swapchain images for presenting frames.
     VkSurfaceFormatKHR surface_format{ VK_FORMAT_B8G8R8A8_UNORM, VK_COLOR_SPACE_SRGB_NONLINEAR_KHR };
 
-    VkExtent2D extent{ 1920, 1080 };
+    VkExtent2D extent{ width, height };
     VkViewport viewport{ 0.0f, 0.0f, static_cast<float>(extent.width),
         static_cast<float>(extent.height), 0.0f, 1.0f };
     VkRect2D scissor{ { 0, 0 }, extent };
