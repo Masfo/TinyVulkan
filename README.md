@@ -16,3 +16,5 @@ A minimal Windows x64 Vulkan application that opens a 1920x1080 window and draws
 | --- | ---: |
 | `bin/tinyvulkan64.exe` | 6640 bytes |
 
+<img width="1445" height="838" alt="image" src="https://github.com/user-attachments/assets/46fb4548-521f-4ce5-b70e-6331ae527291" />
+
