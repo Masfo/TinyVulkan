@@ -7,7 +7,7 @@ A minimal Windows x64 Vulkan application that opens a 1920x1080 window and draws
 ## Requirements
 
 - Windows x64 and MSVC
-- CMake 4.5 or later and Ninja
+- CMake 3.5 or later and Ninja
 - Vulkan SDK with Vulkan headers/libraries and `glslangValidator` on `PATH`
 - A Vulkan 1.3-capable GPU and driver
 
