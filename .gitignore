@@ -1,0 +1,16 @@
+v16
+temp/
+tiny.tlog
+*.db
+*.db-shm
+*.db-wal
+*.ipch
+*.opendb
+/clean.cmd
+*.htm
+/bin/
+.vs
+/out
+/CMakeCache.txt
+/CMakeFiles
+/.vscode
